@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="my">
 <head>
     <meta charset="UTF-8">
@@ -618,4 +618,655 @@
             <div style="background:#e0e7ff; padding:12px; border-radius:20px; margin-bottom:20px;">အတည်ပြုရန် ဖုန်းနံပါတ်သို့ SMS code ပို့ပါမည်</div>
             <div class="input-group"><label>ဖုန်းနံပါတ်</label><input type="tel" id="signupPhone" placeholder="09xxxxxxxx"></div>
             <button id="finalSignupBtn" class="btn-primary">အတည်ပြုဖွင့်မည်</button>
-            <button id="backToStep1Btn" class="btn-
+            <button id="backToStep1Btn" class="btn-primary" style="background:none; color:#667eea; margin-top:12px;">နောက်သို့</button>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="app-main">
+    <div class="fixed-header">
+        <span><i class="fas fa-bolt"></i> GoGo Flash</span>
+        <span id="onlineBadge"><i class="fas fa-circle" style="color:#22c55e; font-size:8px;"></i> Online</span>
+    </div>
+    <div class="scroll-middle">
+        <div id="homeTab" class="tab-pane active">
+            <div class="search-bar"><input type="text" id="searchHomeInput" placeholder="နာမည် သို့မဟုတ် Lit ID ဖြင့် ရှာဖွေပါ..."><button id="searchHomeBtn"><i class="fas fa-search"></i></button></div>
+            <div style="font-size:20px; font-weight:700; margin-bottom:16px;"><i class="fas fa-globe" style="color:#f43f5e;"></i> အသုံးပြုသူများ</div>
+            <div id="allUsersFeed" class="user-list"></div>
+        </div>
+        <div id="chatTab" class="tab-pane">
+            <div class="empty-state" style="padding:60px 20px;"><i class="fas fa-comment-slash" style="font-size:48px; color:#cbd5e1; margin-bottom:16px; display:block;"></i>စကားပြောရန် အသုံးပြုသူကို ရွေးပါ</div>
+        </div>
+        <div id="profileTab" class="tab-pane">
+            <div class="profile-card">
+                <div class="cover">
+                    <div class="avatar-wrapper" id="avatarBtn">
+                        <div class="avatar" id="avatarDisplay">😎</div>
+                    </div>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-name" id="profileName">User</div>
+                    <div class="profile-litid" id="profileLitId">Lit ID: --</div>
+                    <div class="profile-bio" id="profileBio">Click to edit bio</div>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat"><div class="stat-number" id="postCount">0</div><div class="stat-label">Posts</div></div>
+                <div class="stat"><div class="stat-number" id="followerCount">0</div><div class="stat-label">Followers</div></div>
+                <div class="stat"><div class="stat-number" id="followingCount">0</div><div class="stat-label">Following</div></div>
+            </div>
+            <button id="editProfileBtn" class="btn-premium"><i class="fas fa-user-edit"></i> Edit Profile</button>
+            <div class="info-card" onclick="editBirthday()"><div style="width:44px; height:44px; background:#e0e7ff; border-radius:50%; display:flex; align-items:center; justify-content:center;"><i class="fas fa-cake-candles" style="color:#667eea;"></i></div><div><div style="font-size:12px; color:#6b7280;">Birthday</div><div id="profileBirthday" style="font-weight:600;">2000-01-01</div></div><i class="fas fa-pen" style="color:#667eea; cursor:pointer;"></i></div>
+            <div class="tags-section"><div style="display:flex; justify-content:space-between; margin-bottom:12px;"><span><i class="fas fa-tags"></i> Tags</span><button id="addTagBtn" style="background:none; border:none; color:#667eea;"><i class="fas fa-plus"></i> Add Tags</button></div><div id="tagsContainer"></div></div>
+            <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> ထွက်မည်</button>
+        </div>
+    </div>
+    <div class="fixed-bottom-nav">
+        <div class="nav-item" data-tab="home"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="nav-item" data-tab="chat"><i class="fas fa-comment"></i><span>Chat</span></div>
+        <div class="center-btn" id="centerAddBtn"><i class="fas fa-plus"></i></div>
+        <div class="nav-item" data-tab="profile"><i class="fas fa-user-circle"></i><span>PF</span></div>
+        <div class="nav-item" style="opacity:0.5;"><i class="fas fa-ellipsis-h"></i><span>Menu</span></div>
+    </div>
+</div>
+
+<!-- Other User Profile Modal -->
+<div id="otherUserModal" class="profile-modal">
+    <div class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i></div>
+    <div class="profile-modal-header">
+        <div class="profile-modal-avatar" id="modalAvatar">😎</div>
+        <div class="profile-name" id="modalName" style="color:white;">User</div>
+        <div class="profile-litid" id="modalLitId" style="color:rgba(255,255,255,0.8);">Lit ID: --</div>
+        <div class="profile-bio" id="modalBio" style="background:rgba(255,255,255,0.2); color:white;">Bio</div>
+    </div>
+    <div class="stats-row" style="margin:16px;">
+        <div class="stat"><div class="stat-number" id="modalPostCount">0</div><div class="stat-label">Posts</div></div>
+        <div class="stat"><div class="stat-number" id="modalFollowers">0</div><div class="stat-label">Followers</div></div>
+        <div class="stat"><div class="stat-number" id="modalFollowing">0</div><div class="stat-label">Following</div></div>
+    </div>
+    <div class="tags-section" id="modalTags" style="margin:0 16px 16px;"></div>
+    <div class="modal-action-buttons">
+        <button class="modal-chat-btn" id="modalChatBtn">Chat</button>
+        <button class="modal-follow-btn" id="modalFollowBtn">Follow</button>
+    </div>
+</div>
+
+<!-- Chat Page -->
+<div id="chatPage" class="chat-page">
+    <div class="chat-header">
+        <button class="chat-back" id="closeChatBtn"><i class="fas fa-arrow-left"></i></button>
+        <div class="chat-user-info">
+            <div class="chat-user-name" id="chatUserName">User</div>
+            <div class="chat-user-status" id="chatUserStatus">Online</div>
+        </div>
+        <button class="chat-call-btn" id="chatCallBtn"><i class="fas fa-phone"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+            <input type="text" id="chatMessageInput" placeholder="Type a message...">
+        </div>
+        <button class="send-btn" id="sendChatMsgBtn"><i class="fas fa-paper-plane"></i></button>
+        <div class="media-buttons">
+            <button class="media-btn" id="chatVoiceBtn"><i class="fas fa-microphone"></i> Voice</button>
+            <button class="media-btn" id="chatImageBtn"><i class="fas fa-image"></i> Image</button>
+            <button class="media-btn" id="chatCameraBtn"><i class="fas fa-camera"></i> Camera</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h3>Edit Profile</h3>
+        <input type="text" id="editName" placeholder="Name" style="width:100%; padding:12px; margin:16px 0; border-radius:30px;">
+        <textarea id="editBioText" placeholder="Bio" rows="3" style="width:100%; padding:12px; border-radius:20px;"></textarea>
+        <div class="flex-buttons">
+            <button onclick="closeEditModal()" class="cancel-btn">Cancel</button>
+            <button onclick="saveProfile()" class="save-btn">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Avatar Modal -->
+<div id="avatarModal" class="modal">
+    <div class="modal-content">
+        <h3>Choose Avatar</h3>
+        <div class="avatar-grid" id="avatarGrid"></div>
+        <button onclick="closeAvatarModal()" class="cancel-btn" style="width:100%;">Close</button>
+    </div>
+</div>
+
+<!-- Tag Modal -->
+<div id="tagModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Tag</h3>
+        <input type="text" id="newTag" placeholder="Tag name" style="width:100%; padding:12px; margin:16px 0; border-radius:30px;">
+        <div class="flex-buttons">
+            <button onclick="closeTagModal()" class="cancel-btn">Cancel</button>
+            <button onclick="addTag()" class="save-btn">Add</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== DATA ====================
+    let currentUser = null;
+    let currentChatWith = null;
+    let currentViewingUser = null;
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+    let currentPlayingAudio = null;
+    let messageListenerRef = null;
+    let selectedImageData = null;
+
+    // ==================== FIREBASE FUNCTIONS ====================
+    // Load all users from Firebase
+    function loadAllUsersFromFirebase() {
+        database.ref('users').on('value', (snapshot) => {
+            const usersData = snapshot.val();
+            if(usersData) {
+                // Store in localStorage for fallback
+                const usersArray = Object.values(usersData);
+                localStorage.setItem('gogo_firebase_users', JSON.stringify(usersArray));
+                if(currentUser) renderAllUsersFeed();
+            }
+        });
+    }
+
+    // Save current user to Firebase
+    function saveUserToFirebase(user) {
+        database.ref('users/' + user.litId).set({
+            email: user.email,
+            name: user.name,
+            litId: user.litId,
+            bio: user.bio,
+            avatar: user.avatar,
+            tags: user.tags,
+            birthday: user.birthday,
+            followers: user.followers || [],
+            following: user.following || [],
+            online: true,
+            lastSeen: Date.now()
+        });
+    }
+
+    // Get all users from Firebase
+    function getAllUsersFromFirebase(callback) {
+        database.ref('users').once('value', (snapshot) => {
+            const usersData = snapshot.val();
+            if(usersData) {
+                const usersArray = Object.values(usersData);
+                callback(usersArray);
+            } else {
+                callback([]);
+            }
+        });
+    }
+
+    // Update online status
+    function updateOnlineStatus() {
+        if(currentUser) {
+            database.ref('users/' + currentUser.litId).update({
+                online: true,
+                lastSeen: Date.now()
+            });
+        }
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAllUsersFeed(searchTerm = '') {
+        const container = document.getElementById('allUsersFeed');
+        if(!container) return;
+        
+        getAllUsersFromFirebase((usersArray) => {
+            let list = usersArray.filter(u => u.litId !== currentUser?.litId);
+            if(searchTerm) {
+                const t = searchTerm.toLowerCase();
+                list = list.filter(u => u.name.toLowerCase().includes(t) || u.litId.includes(t));
+            }
+            if(list.length === 0) {
+                container.innerHTML = '<div class="empty-state">အသုံးပြုသူ မရှိသေးပါ</div>';
+                return;
+            }
+            container.innerHTML = '';
+            list.forEach(user => {
+                const div = document.createElement('div');
+                div.className = 'user-card';
+                div.innerHTML = `
+                    <div class="user-avatar">${user.avatar || '😎'}</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">${user.name}<span class="online-dot ${user.online ? 'online' : 'offline'}"></span></div>
+                        <div style="font-size:11px; color:#64748b;">${user.litId}</div>
+                        <div style="font-size:12px; margin-top:4px;">${user.bio || 'No bio'}</div>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                `;
+                div.onclick = () => showOtherUserProfile(user.litId);
+                container.appendChild(div);
+            });
+        });
+    }
+
+    function showOtherUserProfile(litId) {
+        database.ref('users/' + litId).once('value', (snapshot) => {
+            const user = snapshot.val();
+            if(!user || user.litId === currentUser.litId) return;
+            currentViewingUser = user;
+            
+            document.getElementById('modalAvatar').innerText = user.avatar || '😎';
+            document.getElementById('modalName').innerText = user.name;
+            document.getElementById('modalLitId').innerText = `Lit ID: ${user.litId}`;
+            document.getElementById('modalBio').innerText = user.bio || 'No bio';
+            document.getElementById('modalPostCount').innerText = '0';
+            document.getElementById('modalFollowers').innerText = user.followers?.length || 0;
+            document.getElementById('modalFollowing').innerText = user.following?.length || 0;
+            
+            let tagsDiv = document.getElementById('modalTags');
+            tagsDiv.innerHTML = '';
+            if(user.tags?.length) {
+                user.tags.forEach(t => tagsDiv.innerHTML += `<span class="tag">${t}</span>`);
+            } else {
+                tagsDiv.innerHTML = '<span>No tags</span>';
+            }
+            
+            let followBtn = document.getElementById('modalFollowBtn');
+            let isFollow = currentUser.following?.includes(user.litId) || false;
+            if(isFollow) {
+                followBtn.innerHTML = '<i class="fas fa-user-check"></i> Following';
+                followBtn.classList.add('following');
+            } else {
+                followBtn.innerHTML = '<i class="fas fa-user-plus"></i> Follow';
+                followBtn.classList.remove('following');
+            }
+            
+            followBtn.onclick = () => {
+                if(isFollow) {
+                    // Unfollow
+                    currentUser.following = currentUser.following.filter(id => id !== user.litId);
+                    if(user.followers) {
+                        let newFollowers = user.followers.filter(id => id !== currentUser.litId);
+                        database.ref('users/' + user.litId).update({ followers: newFollowers });
+                    }
+                    database.ref('users/' + currentUser.litId).update({ following: currentUser.following });
+                    followBtn.innerHTML = '<i class="fas fa-user-plus"></i> Follow';
+                    followBtn.classList.remove('following');
+                } else {
+                    // Follow
+                    if(!currentUser.following) currentUser.following = [];
+                    currentUser.following.push(user.litId);
+                    if(!user.followers) user.followers = [];
+                    user.followers.push(currentUser.litId);
+                    database.ref('users/' + user.litId).update({ followers: user.followers });
+                    database.ref('users/' + currentUser.litId).update({ following: currentUser.following });
+                    followBtn.innerHTML = '<i class="fas fa-user-check"></i> Following';
+                    followBtn.classList.add('following');
+                }
+                document.getElementById('modalFollowers').innerText = user.followers?.length || 0;
+                updateProfileUI();
+            };
+            
+            document.getElementById('modalChatBtn').onclick = () => {
+                document.getElementById('otherUserModal').style.display = 'none';
+                openChatWith(user.litId);
+            };
+            
+            document.getElementById('otherUserModal').style.display = 'flex';
+        });
+    }
+
+    // ==================== CHAT FUNCTIONS ====================
+    function getChatRoomId() {
+        if(!currentUser || !currentChatWith) return '';
+        const ids = [currentUser.litId, currentChatWith].sort();
+        return ids.join('_');
+    }
+
+    function openChatWith(litId) {
+        database.ref('users/' + litId).once('value', (snapshot) => {
+            const user = snapshot.val();
+            if(!user) return;
+            currentChatWith = litId;
+            document.getElementById('chatUserName').innerText = user.name;
+            document.getElementById('chatUserStatus').innerHTML = user.online ? '<i class="fas fa-circle" style="font-size:8px;"></i> Online' : 'Offline';
+            
+            if(messageListenerRef) {
+                database.ref('messages/' + getChatRoomId()).off();
+            }
+            loadChatMessages();
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('chatPage').style.display = 'flex';
+        });
+    }
+
+    function loadChatMessages() {
+        const container = document.getElementById('chatMessages');
+        container.innerHTML = '<div style="text-align:center; padding:20px;">Loading messages...</div>';
+        
+        const roomId = getChatRoomId();
+        const messagesRef = database.ref('messages/' + roomId);
+        
+        if(messageListenerRef) messagesRef.off();
+        
+        messagesRef.on('child_added', (snapshot) => {
+            const msg = snapshot.val();
+            const isSent = msg.fromId === currentUser.litId;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${isSent ? 'message-sent' : 'message-received'}`;
+            
+            if(msg.type === 'image' && msg.imageData) {
+                msgDiv.innerHTML = `<img src="${msg.imageData}" style="max-width:200px; border-radius:12px; margin-top:5px; cursor:pointer;" onclick="window.open(this.src)"><div style="font-size:10px; opacity:0.7; margin-top:4px;">${new Date(msg.timestamp).toLocaleTimeString()}</div>`;
+            } else if(msg.type === 'voice' && msg.audioData) {
+                msgDiv.innerHTML = `<div class="voice-message" onclick="playVoiceMessage('${msg.audioData}', ${msg.duration || 3})"><div class="voice-play"><i class="fas fa-play"></i></div><div class="voice-wave"><span></span><span></span><span></span><span></span><span></span></div><div class="voice-duration">${msg.duration || 3} sec</div></div><div style="font-size:10px; opacity:0.7; margin-top:4px;">${new Date(msg.timestamp).toLocaleTimeString()}</div>`;
+            } else {
+                msgDiv.innerHTML = `${msg.text}<div style="font-size:10px; opacity:0.7; margin-top:4px;">${new Date(msg.timestamp).toLocaleTimeString()}</div>`;
+            }
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        });
+        
+        messageListenerRef = messagesRef;
+        
+        messagesRef.once('value', (snapshot) => {
+            if(snapshot.numChildren() === 0) {
+                container.innerHTML = '<div class="empty-state" style="text-align:center; padding:40px;">No messages yet. Say hi!</div>';
+            }
+        });
+    }
+
+    function sendMessage(text, type = 'text', imageData = null, audioData = null, duration = 0) {
+        if(!text && !imageData && !audioData) return;
+        const roomId = getChatRoomId();
+        database.ref('messages/' + roomId).push({
+            fromId: currentUser.litId,
+            toId: currentChatWith,
+            text: text || '',
+            imageData: imageData,
+            audioData: audioData,
+            type: type,
+            duration: duration,
+            timestamp: Date.now()
+        });
+    }
+
+    // ==================== VOICE RECORDING ====================
+    async function startVoiceRecording() {
+        if(isRecording) return;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = (event) => { audioChunks.push(event.data); };
+            mediaRecorder.onstop = () => {
+                const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                const reader = new FileReader();
+                reader.onload = () => { sendMessage('', 'voice', null, reader.result, Math.floor(audioChunks.length * 0.1)); };
+                reader.readAsDataURL(audioBlob);
+                stream.getTracks().forEach(track => track.stop());
+            };
+            mediaRecorder.start();
+            isRecording = true;
+            alert("🎤 စကားပြောနေပါ... ပြီးရင် OK နှိပ်ပါ");
+            setTimeout(() => { if(mediaRecorder && isRecording) { mediaRecorder.stop(); isRecording = false; } }, 10000);
+        } catch(err) { alert("Microphone access denied. Please allow microphone permission."); }
+    }
+
+    function playVoiceMessage(audioData, duration) {
+        if(currentPlayingAudio) { currentPlayingAudio.pause(); currentPlayingAudio = null; }
+        const audio = new Audio(audioData);
+        currentPlayingAudio = audio;
+        audio.play();
+        audio.onended = () => { currentPlayingAudio = null; };
+    }
+
+    // ==================== IMAGE/CAMERA ====================
+    function selectImageForChat() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = (e) => { if(e.target.files[0]) { const reader = new FileReader(); reader.onload = (ev) => sendMessage("", 'image', ev.target.result); reader.readAsDataURL(e.target.files[0]); } };
+        input.click();
+    }
+
+    function takePhotoForChat() {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.capture = 'environment';
+        input.onchange = (e) => { if(e.target.files[0]) { const reader = new FileReader(); reader.onload = (ev) => sendMessage("", 'image', ev.target.result); reader.readAsDataURL(e.target.files[0]); } };
+        input.click();
+    }
+
+    // ==================== PROFILE FUNCTIONS ====================
+    function updateProfileUI() {
+        if(!currentUser) return;
+        document.getElementById('avatarDisplay').innerText = currentUser.avatar || '😎';
+        document.getElementById('profileName').innerHTML = `${currentUser.name} <i class="fas fa-pen" style="font-size:14px;"></i>`;
+        document.getElementById('profileLitId').innerText = `Lit ID: ${currentUser.litId}`;
+        document.getElementById('profileBio').innerText = currentUser.bio || "Click to edit bio";
+        document.getElementById('profileBirthday').innerText = currentUser.birthday || "2000-01-01";
+        document.getElementById('followerCount').innerText = currentUser.followers?.length || 0;
+        document.getElementById('followingCount').innerText = currentUser.following?.length || 0;
+        
+        let tagsDiv = document.getElementById('tagsContainer');
+        tagsDiv.innerHTML = '';
+        if(currentUser.tags?.length) {
+            currentUser.tags.forEach(t => tagsDiv.innerHTML += `<span class="tag">${t} <i class="fas fa-times" onclick="removeTag('${t}')"></i></span>`);
+        } else {
+            tagsDiv.innerHTML = '<span>No tags</span>';
+        }
+    }
+
+    function removeTag(t) { 
+        currentUser.tags = currentUser.tags.filter(ta => ta !== t); 
+        saveUserToFirebase(currentUser);
+        updateProfileUI(); 
+    }
+    
+    function addTag() { 
+        let t = document.getElementById('newTag').value.trim(); 
+        if(t) { 
+            if(!currentUser.tags) currentUser.tags = []; 
+            if(!currentUser.tags.includes(t)) { 
+                currentUser.tags.push(t); 
+                saveUserToFirebase(currentUser);
+                updateProfileUI(); 
+                closeTagModal(); 
+            } else alert('Tag already exists'); 
+        } 
+        document.getElementById('newTag').value = ''; 
+    }
+    
+    function saveProfile() { 
+        let n = document.getElementById('editName').value; 
+        let b = document.getElementById('editBioText').value; 
+        if(n) currentUser.name = n; 
+        if(b) currentUser.bio = b; 
+        saveUserToFirebase(currentUser);
+        updateProfileUI(); 
+        closeEditModal(); 
+        renderAllUsersFeed(); 
+    }
+    
+    function editBirthday() { 
+        let d = prompt("Birthday YYYY-MM-DD:", currentUser.birthday); 
+        if(d) { 
+            currentUser.birthday = d; 
+            saveUserToFirebase(currentUser);
+            updateProfileUI(); 
+        } 
+    }
+    
+    function openAvatarModal() { 
+        let grid = document.getElementById('avatarGrid'); 
+        let emojis = ['😀','😎','🥰','🤓','👨‍🚀','🐱','🌟','🎮','⚡','🔥','💀','👻']; 
+        grid.innerHTML = ''; 
+        emojis.forEach(e => { 
+            let d = document.createElement('div'); 
+            d.className = 'avatar-emoji'; 
+            d.innerText = e; 
+            d.onclick = () => { 
+                currentUser.avatar = e; 
+                saveUserToFirebase(currentUser);
+                updateProfileUI(); 
+                closeAvatarModal(); 
+                renderAllUsersFeed(); 
+            }; 
+            grid.appendChild(d); 
+        }); 
+        document.getElementById('avatarModal').style.display = 'flex'; 
+    }
+    
+    function closeAvatarModal() { document.getElementById('avatarModal').style.display = 'none'; }
+    function openEditModal() { document.getElementById('editName').value = currentUser.name; document.getElementById('editBioText').value = currentUser.bio; document.getElementById('editModal').style.display = 'flex'; }
+    function closeEditModal() { document.getElementById('editModal').style.display = 'none'; }
+    function openTagModal() { document.getElementById('tagModal').style.display = 'flex'; }
+    function closeTagModal() { document.getElementById('tagModal').style.display = 'none'; }
+    function searchHome() { renderAllUsersFeed(document.getElementById('searchHomeInput').value.trim()); }
+    
+    function switchTab(tab) { 
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active')); 
+        document.getElementById(tab + 'Tab').classList.add('active'); 
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); 
+        document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add('active'); 
+        if(tab === 'home') renderAllUsersFeed(); 
+    }
+    
+    function logout() { 
+        if(confirm('ထွက်မည်?')) { 
+            if(currentUser) {
+                database.ref('users/' + currentUser.litId).update({ online: false });
+            }
+            if(messageListenerRef) database.ref('messages/' + getChatRoomId()).off();
+            currentUser = null; 
+            document.getElementById('mainApp').style.display = 'none'; 
+            document.getElementById('authContainer').style.display = 'flex'; 
+            document.getElementById('loginView').style.display = 'block'; 
+            document.getElementById('signupView').style.display = 'none'; 
+        } 
+    }
+
+    // ==================== AUTH ====================
+    let authDiv = document.getElementById('authContainer');
+    let mainDiv = document.getElementById('mainApp');
+    
+    document.getElementById('showSignupBtn').onclick = () => { document.getElementById('loginView').style.display = 'none'; document.getElementById('signupView').style.display = 'block'; };
+    document.getElementById('backToLoginBtn').onclick = () => { document.getElementById('signupView').style.display = 'none'; document.getElementById('loginView').style.display = 'block'; };
+    document.getElementById('nextToStep2Btn').onclick = () => { 
+        let e=document.getElementById('signupEmail').value.trim(); 
+        let p=document.getElementById('signupPassword').value; 
+        let n=document.getElementById('signupName').value.trim(); 
+        if(!e||!p||!n) { document.getElementById('signupError').innerText='Fill all'; document.getElementById('signupError').style.display='block'; return; } 
+        document.getElementById('signupError').style.display='none'; 
+        document.getElementById('step1').classList.remove('active'); 
+        document.getElementById('step2').classList.add('active'); 
+    };
+    document.getElementById('backToStep1Btn').onclick = () => { document.getElementById('step2').classList.remove('active'); document.getElementById('step1').classList.add('active'); };
+    document.getElementById('finalSignupBtn').onclick = () => { 
+        let phone=document.getElementById('signupPhone').value.trim(); 
+        if(!phone) { document.getElementById('signupError').innerText='Phone required'; document.getElementById('signupError').style.display='block'; return; } 
+        let otp=prompt("OTP (123456):"); 
+        if(otp==='123456') { 
+            let newId = Math.floor(1000000000 + Math.random() * 9000000000).toString();
+            let newUser = { 
+                email: document.getElementById('signupEmail').value.trim(), 
+                password: document.getElementById('signupPassword').value, 
+                name: document.getElementById('signupName').value.trim(), 
+                litId: newId, 
+                bio: "Hello! I'm new!", 
+                avatar: "😎", 
+                tags: ["Newbie"], 
+                birthday: "2000-01-01", 
+                followers: [], 
+                following: [], 
+                online: true 
+            }; 
+            saveUserToFirebase(newUser);
+            currentUser = newUser; 
+            authDiv.style.display='none'; 
+            mainDiv.style.display='flex'; 
+            updateProfileUI(); 
+            renderAllUsersFeed(); 
+            switchTab('home'); 
+            setInterval(updateOnlineStatus, 5000);
+        } else { document.getElementById('signupError').innerText='Wrong OTP'; document.getElementById('signupError').style.display='block'; } 
+    };
+    
+    document.getElementById('loginForm').onsubmit = (e) => { 
+        e.preventDefault(); 
+        let em=document.getElementById('loginEmail').value.trim(); 
+        let pw=document.getElementById('loginPassword').value; 
+        database.ref('users').once('value', (snapshot) => {
+            const users = snapshot.val();
+            let found = null;
+            for(let id in users) {
+                if(users[id].email === em && users[id].password === pw) {
+                    found = users[id];
+                    break;
+                }
+            }
+            if(found) { 
+                currentUser = found; 
+                database.ref('users/' + currentUser.litId).update({ online: true });
+                authDiv.style.display='none'; 
+                mainDiv.style.display='flex'; 
+                updateProfileUI(); 
+                renderAllUsersFeed(); 
+                switchTab('home'); 
+                setInterval(updateOnlineStatus, 5000);
+            } else { 
+                document.getElementById('loginError').innerText='Invalid email/password'; 
+                document.getElementById('loginError').style.display='block'; 
+            }
+        });
+    };
+
+    // ========== EVENT LISTENERS ==========
+    document.querySelectorAll('.nav-item[data-tab]').forEach(n => n.addEventListener('click', () => switchTab(n.getAttribute('data-tab'))));
+    document.getElementById('centerAddBtn').onclick = () => alert('Add post feature coming soon!');
+    document.getElementById('editProfileBtn').onclick = openEditModal;
+    document.getElementById('addTagBtn').onclick = openTagModal;
+    document.getElementById('avatarBtn').onclick = openAvatarModal;
+    document.getElementById('searchHomeBtn').onclick = searchHome;
+    document.getElementById('searchHomeInput').addEventListener('keypress', (e) => { if(e.key === 'Enter') searchHome(); });
+    document.getElementById('closeModalBtn').onclick = () => document.getElementById('otherUserModal').style.display = 'none';
+    document.getElementById('closeChatBtn').onclick = () => { 
+        if(messageListenerRef) database.ref('messages/' + getChatRoomId()).off();
+        document.getElementById('chatPage').style.display = 'none'; 
+        document.getElementById('mainApp').style.display = 'flex'; 
+        currentChatWith = null; 
+    };
+    document.getElementById('sendChatMsgBtn').onclick = () => { 
+        let msg = document.getElementById('chatMessageInput').value; 
+        if(msg.trim()) { sendMessage(msg.trim(), 'text'); document.getElementById('chatMessageInput').value = ''; } 
+    };
+    document.getElementById('chatMessageInput').addEventListener('keypress', (e) => { 
+        if(e.key === 'Enter') { 
+            let msg = e.target.value; 
+            if(msg.trim()) { sendMessage(msg.trim(), 'text'); e.target.value = ''; } 
+        } 
+    });
+    document.getElementById('chatVoiceBtn').onclick = startVoiceRecording;
+    document.getElementById('chatImageBtn').onclick = selectImageForChat;
+    document.getElementById('chatCameraBtn').onclick = takePhotoForChat;
+    document.getElementById('chatCallBtn').onclick = () => alert('Call feature: Make sure both devices are on HTTPS!');
+    document.getElementById('logoutBtn').onclick = logout;
+
+    window.removeTag = removeTag;
+    window.closeTagModal = closeTagModal;
+    window.addTag = addTag;
+    window.closeAvatarModal = closeAvatarModal;
+    window.closeEditModal = closeEditModal;
+    window.saveProfile = saveProfile;
+    window.editBirthday = editBirthday;
+    window.playVoiceMessage = playVoiceMessage;
+    
+    // Load users from Firebase on start
+    loadAllUsersFromFirebase();
+    updateOnlineStatus();
+    setInterval(updateOnlineStatus, 5000);
+</script>
+</body>
+</html>
